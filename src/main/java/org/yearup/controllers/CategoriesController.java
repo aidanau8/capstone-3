@@ -2,6 +2,7 @@ package org.yearup.controllers;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.yearup.models.Category;
 import org.yearup.models.Product;
@@ -30,11 +31,14 @@ public class CategoriesController
     }
 
 
-    // add the appropriate annotation for a get action
+    // Handles GET requests to retrieve all categories
+    @GetMapping("")
+    // Allows everyone to view categories without logging in
+    @PreAuthorize("permitAll()")
     public List<Category> getAll()
     {
-        // find and return all categories
-        return null;
+        // Retrieves and returns all categories from the service
+       return this.categoryService.getAllCategories();
     }
 
     // add the appropriate annotation for a get action
